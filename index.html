@@ -437,13 +437,13 @@ footer p+p{margin-top:6px}
 
 <script>
 // Dán link Apps Script (đuôi /exec) vào giữa hai dấu nháy bên dưới.
-var API_URL = 'https://script.google.com/macros/s/AKfycbwxBJalWs-IST-Eg7-LghKqxb36aVwgmDn0kbIw4mXcjFHs7bP0gH8ZFncNdY6v5tsg/exec';
+var API_URL = 'https://script.google.com/macros/s/AKfycbzON0TaI5AhOa2dqxrPIkiiNjh3f85X-2y8YzYei35yxihbeFdyE8rSBAigNTdgTtlO/exec';
 (function(){
   function run(ok,fail){
     function call(ham,thamSo){
       fetch(API_URL,{method:'POST',body:JSON.stringify({ham:ham,thamSo:thamSo})})
         .then(function(r){return r.json()})
-        .catch(function(){return {ok:false,loi:'Không kết nối được máy chủ. Bạn thử lại sau nhé.'}})
+        .catch(function(e){console.error(e);return {ok:false,loi:'Không kết nối được máy chủ. Bạn thử lại sau nhé.'}})
         .then(function(k){if(k.ok){if(ok)ok(k.data)}else if(fail)fail(new Error(k.loi))});
     }
     var o={withSuccessHandler:function(f){return run(f,fail)},withFailureHandler:function(f){return run(ok,f)}};
